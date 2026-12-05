@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VisionAI – See. Detect. Recognise. Analyse.</title>
+<style>
+:root{--bg:#070b1a;--card:#0f1630;--line:#222c55;--tx:#e8ecff;--mu:#9aa6d6;--b:#3b82f6;--p:#8b5cf6;--ok:#34d399;--er:#f87171;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#2a1b6b55,transparent),var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+nav{position:fixed;left:0;top:0;bottom:0;width:230px;padding:22px 14px;background:#0a1028ee;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;z-index:5}
+.logo{font-size:26px;font-weight:800;letter-spacing:.5px;background:linear-gradient(90deg,var(--b),var(--p));-webkit-background-clip:text;background-clip:text;color:transparent;margin:0 8px 14px}
+nav a{color:var(--mu);text-decoration:none;padding:10px 12px;border-radius:10px;transition:.2s;font-size:15px}
+nav a:hover,nav a.on{background:linear-gradient(90deg,#3b82f633,#8b5cf633);color:#fff}
+main{margin-left:230px;padding:28px;max-width:1100px}
+section{display:none;animation:in .4s}section.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+h1{font-size:clamp(36px,6vw,64px);margin:.1em 0;line-height:1.05}
+h2{margin:.2em 0 .4em}
+.g{background:linear-gradient(90deg,var(--b),var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{font-size:clamp(16px,2.4vw,22px);color:var(--mu);letter-spacing:2px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:18px 0}
+.card{background:linear-gradient(160deg,var(--card),#0b1128);border:1px solid var(--line);border-radius:16px;padding:18px;transition:.25s}
+.card.click{cursor:pointer}.card.click:hover{transform:translateY(-5px);border-color:var(--p);box-shadow:0 10px 30px #8b5cf633}
+.ic{font-size:30px}
+.btn{background:linear-gradient(90deg,var(--b),var(--p));color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer;font-size:14px;transition:.2s;display:inline-block;text-decoration:none}
+.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}.btn.s{background:#1a2347;border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.cols{display:grid;gap:16px;grid-template-columns:1.4fr 1fr}
+@media(max-width:900px){nav{position:sticky;top:0;width:auto;flex-direction:row;overflow-x:auto;padding:10px;border-right:0;border-bottom:1px solid var(--line)}.logo{margin:0 10px 0 4px;font-size:20px;white-space:nowrap}nav a{white-space:nowrap;padding:8px 10px}main{margin:0;padding:16px}.cols{grid-template-columns:1fr}}
+.stage{background:#050816;border:1px dashed var(--line);border-radius:14px;min-height:200px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;color:var(--mu)}
+.stage canvas,.stage img,.stage video{max-width:100%;max-height:480px;display:block}
+.chip{font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mu);display:inline-flex;gap:6px;align-items:center}
+.chip.ok{color:var(--ok);border-color:var(--ok)}.chip.er{color:var(--er);border-color:var(--er)}
+.sp{width:12px;height:12px;border:2px solid var(--p);border-top-color:transparent;border-radius:50%;animation:r .8s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+.err{display:none;background:#3a1220;border:1px solid var(--er);color:#fecaca;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:14px}
+.demo{background:#2a2410;border:1px solid #d9a93a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13px}
+.bar{margin:8px 0;font-size:14px}.bar i{display:block;height:9px;border-radius:9px;background:linear-gradient(90deg,var(--b),var(--p));margin-top:4px;transition:width .4s}
+.stat{font-size:28px;font-weight:800}.mu{color:var(--mu);font-size:14px}
+.li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pill{display:inline-block;background:#1a2347;border:1px solid var(--line);border-radius:99px;padding:6px 14px;margin:4px;font-size:14px}
+input[type=file]{display:none}
+</style></head><body>
+<nav><div class="logo">VisionAI</div>
+<a href="#home">🏠 Home</a><a href="#detect">🎯 Object Detection</a><a href="#classify">🏷️ Classification</a><a href="#face">🙂 Face Recognition</a><a href="#video">🎬 Video Analytics</a><a href="#about">ℹ️ About</a></nav>
+<main>
+<section id="home">
+<div class="tag">SEE. DETECT. RECOGNISE. ANALYSE.</div>
+<h1><span class="g">VisionAI</span></h1>
+<p style="max-width:680px;font-size:18px" class="mu">Computer vision is the branch of Artificial Intelligence that teaches computers to understand images and video, much as our eyes and brain do. VisionAI runs real pre-trained models directly in your browser, with no login and no server.</p>
+<a class="btn" href="#modules">Explore the modules ↓</a>
+<h2 id="modules" style="margin-top:34px">AI Modules</h2>
+<div class="grid">
+<div class="card click" onclick="location.hash='detect'"><div class="ic">🎯</div><h3>Object Detection</h3><p class="mu">Finds and labels many objects in a picture with bounding boxes (COCO-SSD).</p></div>
+<div class="card click" onclick="location.hash='classify'"><div class="ic">🏷️</div><h3>Image Classification</h3><p class="mu">Decides what the whole image shows and ranks the top 3 guesses (MobileNet).</p></div>
+<div class="card click" onclick="location.hash='face'"><div class="ic">🙂</div><h3>Face Recognition</h3><p class="mu">Detects faces, then shows a clearly simulated identity-matching demo (MediaPipe).</p></div>
+<div class="card click" onclick="location.hash='video'"><div class="ic">🎬</div><h3>Video Analytics</h3><p class="mu">Detects objects frame by frame in a webcam or video and builds live statistics.</p></div></div>
+<h2>Real-world applications</h2>
+<div class="grid">
+<div class="card"><div class="ic">🚗</div><b>Self-driving cars</b><p class="mu">Spot pedestrians, signs and vehicles.</p></div>
+<div class="card"><div class="ic">🏥</div><b>Healthcare</b><p class="mu">Assist doctors in reading X-rays and scans.</p></div>
+<div class="card"><div class="ic">🌾</div><b>Agriculture</b><p class="mu">Detect crop disease from drone images.</p></div>
+<div class="card"><div class="ic">🛒</div><b>Retail</b><p class="mu">Count stock and analyse store footfall.</p></div>
+<div class="card"><div class="ic">🏭</div><b>Manufacturing</b><p class="mu">Find product defects on assembly lines.</p></div>
+<div class="card"><div class="ic">🚦</div><b>Smart cities</b><p class="mu">Monitor traffic flow and safety.</p></div></div>
+</section>
+
+<section id="detect"><h2>🎯 Object <span class="g">Detection</span></h2>
+<p class="mu">Object detection finds <b>what</b> is in an image and <b>where</b>, drawing a box around each object with a confidence score. Model: COCO-SSD (80 everyday object types).</p>
+<div class="row"><span class="chip" id="st-coco">Model: not loaded</span></div>
+<div class="err" id="e-d"></div>
+<div class="row"><label class="btn" for="d-file">📁 Upload image</label><input type="file" id="d-file" accept="image/*"><button class="btn s" onclick="demo('d')">Demo mode</button><button class="btn s" onclick="resetD()">↺ Reset</button></div>
+<div class="cols"><div class="stage" id="d-stage">Upload an image to begin</div><div class="card"><div class="mu">Objects detected</div><div class="stat" id="d-n">0</div><div id="d-list"></div></div></div></section>
+
+<section id="classify"><h2>🏷️ Image <span class="g">Classification</span></h2>
+<p class="mu">Classification gives the <b>whole image</b> a label. MobileNet, trained on 1,000 ImageNet categories, scores each category and we show the three most likely. A higher percentage means the model is more confident, not that it is always right.</p>
+<div class="row"><span class="chip" id="st-mob">Model: not loaded</span></div>
+<div class="err" id="e-c"></div>
+<div class="row"><label class="btn" for="c-file">📁 Upload image</label><input type="file" id="c-file" accept="image/*"><button class="btn s" onclick="demo('c')">Demo mode</button><button class="btn s" onclick="resetC()">↺ Reset</button></div>
+<div class="cols"><div class="stage" id="c-stage">Upload an image to begin</div><div class="card"><b>Top 3 predictions</b><div id="c-list" class="mu">No results yet</div></div></div></section>
+
+<section id="face"><h2>🙂 Face <span class="g">Recognition</span></h2>
+<div class="grid"><div class="card"><b>Face detection</b><p class="mu">Answers “is there a face, and where?” Real model: MediaPipe Face Detector.</p></div>
+<div class="card"><b>Face recognition</b><p class="mu">Answers “whose face is it?” by comparing with stored faces. Here it is <b>only simulated</b> with fictional profiles. No real person is identified and nothing is stored.</p></div></div>
+<div class="row"><span class="chip" id="st-face">Model: not loaded</span></div>
+<div class="err" id="e-f"></div>
+<div class="row"><label class="btn" for="f-file">📁 Upload image</label><input type="file" id="f-file" accept="image/*"><button class="btn" id="f-cam" onclick="faceCam()">📷 Use webcam</button><button class="btn s" onclick="demo('f')">Demo mode</button><button class="btn s" onclick="resetF()">↺ Reset</button></div>
+<div class="cols"><div class="stage" id="f-stage">Upload an image or start the webcam</div><div class="card"><div class="mu">Faces detected</div><div class="stat" id="f-n">0</div><div class="demo">SIMULATED identity matching – fictional profiles only</div><div id="f-list"></div></div></div></section>
+
+<section id="video"><h2>🎬 Video <span class="g">Analytics</span></h2>
+<p class="mu">Video analytics runs object detection on every frame, then summarises what appears over time: counts, peaks and frame rate. Useful for traffic, retail and safety monitoring.</p>
+<div class="row"><span class="chip" id="st-coco2">Model: not loaded</span></div>
+<div class="err" id="e-v"></div>
+<div class="row"><button class="btn" onclick="vCam()">📷 Webcam</button><label class="btn" for="v-file">🎞️ Upload video</label><input type="file" id="v-file" accept="video/*"><button class="btn s" onclick="demo('v')">Demo mode</button></div>
+<div class="row"><button class="btn" id="v-go" disabled onclick="vStart()">▶ Start</button><button class="btn s" id="v-pa" disabled onclick="vPause()">⏸ Pause</button><button class="btn s" id="v-st" disabled onclick="vStop()">⏹ Stop</button></div>
+<div class="cols"><div class="stage" id="v-stage"><video id="vid" playsinline muted controls style="display:none"></video><canvas id="v-cv" style="display:none"></canvas><span id="v-ph">Choose a webcam or video file</span></div>
+<div class="card"><div class="grid" style="margin:0;grid-template-columns:1fr 1fr"><div><div class="mu">Frames</div><div class="stat" id="v-fr">0</div></div><div><div class="mu">FPS</div><div class="stat" id="v-fps">0</div></div><div><div class="mu">Objects now</div><div class="stat" id="v-now">0</div></div><div><div class="mu">Classes seen</div><div class="stat" id="v-cls">0</div></div></div>
+<b>Peak count per class</b><div id="v-bars" class="mu">No data yet</div></div></div></section>
+
+<section id="about"><h2>About <span class="g">Project</span></h2>
+<div class="card"><p>VisionAI is an academic demonstration prototype of four applications of AI in computer vision: object detection, image classification, face analysis and video analytics. All inference runs in your browser using pre-trained models. Images and video are never uploaded, and no facial data is stored.</p>
+<p class="mu">If a model cannot load (for example offline, or because the host blocks model downloads), the page says so and offers a clearly labelled Demo mode. Demo mode shows illustrative sample data, never model output.</p></div>
+<h2>Technologies used</h2>
+<div><span class="pill">🐍 Python (model training background)</span><span class="pill">👁️ OpenCV (classic CV concepts)</span><span class="pill">🧠 TensorFlow.js</span><span class="pill">🎯 COCO-SSD</span><span class="pill">🏷️ MobileNet</span><span class="pill">🙂 MediaPipe</span></div>
+<p class="mu">Python and OpenCV are the usual tools for building and prototyping vision systems; this web prototype runs the browser models.</p></section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),M={};
+const secs=['home','detect','classify','face','video','about'];
+function route(){let h=location.hash.slice(1);if(h=='modules')h='home';if(!secs.includes(h))h='home';
+secs.forEach(s=>{$('#'+s).classList.toggle('on',s==h)});
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+h));
+if(h!='video')vStop();if(h!='face')stopFaceCam();if(location.hash!='#modules')scrollTo(0,0)}
+addEventListener('hashchange',route);
+function err(k,m){const e=$('#e-'+k);e.textContent='⚠️ '+m;e.style.display=m?'block':'none'}
+function chip(id,t,c){document.querySelectorAll('#st-'+id+(id=='coco'?',#st-coco2':'')).forEach(e=>{e.className='chip '+(c||'');e.innerHTML=(c?'':'<span class="sp"></span>')+t})}
+const MS={coco:'COCO-SSD',mob:'MobileNet',face:'MediaPipe Face Detector'};
+async function getModel(k){if(M[k])return M[k];chip(k,MS[k]+': loading…');
+try{if(k=='coco'){if(!window.cocoSsd)throw Error('library did not load');M[k]=await cocoSsd.load()}
+else if(k=='mob'){if(!window.mobilenet)throw Error('library did not load');M[k]=await mobilenet.load({version:2,alpha:1})}
+else{const B='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14',v=await import(B+'/vision_bundle.mjs'),fs=await v.FilesetResolver.forVisionTasks(B+'/wasm');
+M[k]=await v.FaceDetector.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite'},runningMode:'IMAGE'})}
+chip(k,MS[k]+': ready','ok');return M[k]}
+catch(e){chip(k,MS[k]+': failed to load','er');throw Error(MS[k]+' could not load ('+(e.message||e)+'). Check your internet connection or open this file locally, or use Demo mode.')}}
+function loadImg(f){return new Promise((ok,no)=>{if(!f.type.startsWith('image/'))return no(Error('That file is not an image.'));const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(Error('The image could not be read.'));i.src=URL.createObjectURL(f)})}
+function dims(s){return[s.naturalWidth||s.videoWidth||s.width,s.naturalHeight||s.videoHeight||s.height]}
+function draw(cv,src,items){const[w,h]=dims(src);cv.width=w;cv.height=h;const x=cv.getContext('2d');x.drawImage(src,0,0,w,h);const lw=Math.max(2,w/250),fs=Math.max(12,w/45);x.lineWidth=lw;x.font='bold '+fs+'px system-ui';
+items.forEach(o=>{const[a,b,c,d]=o.box;x.strokeStyle='#8b5cf6';x.strokeRect(a,b,c,d);const t=o.label+' '+Math.round(o.score*100)+'%',tw=x.measureText(t).width+8;x.fillStyle='#3b82f6';x.fillRect(a,Math.max(0,b-fs-6),tw,fs+6);x.fillStyle='#fff';x.fillText(t,a+4,Math.max(fs,b-6))})}
+function scene(){const c=document.createElement('canvas');c.width=640;c.height=400;const x=c.getContext('2d');let g=x.createLinearGradient(0,0,0,400);g.addColorStop(0,'#1e3a8a');g.addColorStop(1,'#6d28d9');x.fillStyle=g;x.fillRect(0,0,640,400);x.fillStyle='#111827';x.fillRect(0,300,640,100);x.fillStyle='#f59e0b';x.fillRect(80,230,200,70);x.fillRect(120,200,110,40);x.fillStyle='#000';[110,240].forEach(a=>{x.beginPath();x.arc(a,305,22,0,7);x.fill()});x.fillStyle='#fbbf24';x.beginPath();x.arc(480,150,45,0,7);x.fill();x.fillStyle='#e5e7eb';x.fillRect(440,195,80,110);return c}
+function put(id,el){const s=$('#'+id+'-stage');s.innerHTML='';s.appendChild(el)}
+const demoTag='<div class="demo">DEMO MODE – illustrative sample data on a generated picture. This is not model output.</div>';
+/* Detect */
+let dImg=null;
+$('#d-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;err('d','');try{dImg=await loadImg(f);runD()}catch(x){err('d',x.message)}};
+async function runD(){const cv=document.createElement('canvas');put('d',cv);draw(cv,dImg,[]);$('#d-list').innerHTML='<div class="mu"><span class="sp"></span> Analysing…</div>';
+try{const r=await(await getModel('coco')).detect(dImg);draw(cv,dImg,r.map(p=>({box:p.bbox,label:p.class,score:p.score})));$('#d-n').textContent=r.length;
+$('#d-list').innerHTML=r.length?r.map(p=>`<div class="li"><span>${p.class}</span><b>${Math.round(p.score*100)}%</b></div>`).join(''):'<div class="mu">No objects found.</div>'}
+catch(x){err('d',x.message);$('#d-list').innerHTML=''}}
+function resetD(){dImg=null;err('d','');$('#d-stage').textContent='Upload an image to begin';$('#d-n').textContent=0;$('#d-list').innerHTML='';$('#d-file').value=''}
+/* Classify */
+$('#c-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;err('c','');try{const i=await loadImg(f);put('c',i);$('#c-list').innerHTML='<span class="sp"></span> Classifying…';
+const r=await(await getModel('mob')).classify(i,3);$('#c-list').innerHTML=r.map(p=>bar(p.className.split(',')[0],p.probability*100)).join('')}catch(x){err('c',x.message);$('#c-list').textContent='No results yet'}};
+const bar=(n,v)=>`<div class="bar">${n} <b style="float:right">${v.toFixed(1)}%</b><i style="width:${Math.max(2,v)}%"></i></div>`;
+function resetC(){err('c','');$('#c-stage').textContent='Upload an image to begin';$('#c-list').textContent='No results yet';$('#c-file').value=''}
+/* Face */
+let fStream=null,fOn=false;const PROF=['Aria Nova','Kai Orion','Mira Vale'];
+function faceList(ds,sim){$('#f-n').textContent=ds.length;$('#f-list').innerHTML=ds.map((d,i)=>{const p=PROF[Math.round(d.box[0]+d.box[1])%3],s=70+Math.round(d.box[2]*7)%26;return`<div class="li"><span>Face ${i+1} (${Math.round(d.score*100)}%)</span><span class="mu">SIMULATED: ${p} ${s}%</span></div>`}).join('')||'<div class="mu">No faces found.</div>'}
+function faceItems(r){return r.detections.map(d=>{const b=d.boundingBox;return{box:[b.originX,b.originY,b.width,b.height],label:'Face',score:d.categories[0].score}})}
+$('#f-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;err('f','');stopFaceCam();try{const i=await loadImg(f),cv=document.createElement('canvas');put('f',cv);draw(cv,i,[]);const it=faceItems((await getModel('face')).detect(i));draw(cv,i,it);faceList(it)}catch(x){err('f',x.message)}};
+async function faceCam(){if(fOn)return stopFaceCam();err('f','');try{const m=await getModel('face');fStream=await navigator.mediaDevices.getUserMedia({video:true});const v=document.createElement('video');v.srcObject=fStream;v.muted=true;v.playsInline=true;await v.play();const cv=document.createElement('canvas');put('f',cv);fOn=true;$('#f-cam').textContent='⏹ Stop webcam';
+(function L(){if(!fOn)return;const it=faceItems(m.detect(v));draw(cv,v,it);faceList(it);requestAnimationFrame(L)})()}
+catch(x){stopFaceCam();err('f',x.name=='NotAllowedError'?'Camera permission was denied. Upload an image or use Demo mode instead.':x.message)}}
+function stopFaceCam(){fOn=false;if(fStream)fStream.getTracks().forEach(t=>t.stop());fStream=null;$('#f-cam').textContent='📷 Use webcam'}
+function resetF(){stopFaceCam();err('f','');$('#f-stage').textContent='Upload an image or start the webcam';$('#f-n').textContent=0;$('#f-list').innerHTML='';$('#f-file').value=''}
+/* Video */
+const V=$('#vid'),VC=$('#v-cv');let vRun=false,vStream=null,fr=0,t0=0,peak={};
+function vShow(){V.style.display='block';VC.style.display='none';$('#v-ph').style.display='none';['v-go'].forEach(i=>$('#'+i).disabled=false)}
+async function vCam(){vStop();err('v','');try{vStream=await navigator.mediaDevices.getUserMedia({video:true});V.srcObject=vStream;V.controls=false;await V.play();V.pause();vShow()}
+catch(x){err('v',x.name=='NotAllowedError'?'Camera permission denied or unavailable. Upload a video file or use Demo mode.':'Webcam error: '+x.message)}}
+$('#v-file').onchange=e=>{const f=e.target.files[0];if(!f)return;vStop();err('v','');if(!f.type.startsWith('video/'))return err('v','That file is not a video.');V.srcObject=null;V.controls=false;V.src=URL.createObjectURL(f);V.onerror=()=>err('v','The video could not be played or processed.');V.onloadeddata=vShow};
+async function vStart(){err('v','');let m;try{m=await getModel('coco')}catch(x){return err('v',x.message)}
+if(vRun)return;vRun=true;if(!fr)t0=performance.now();V.style.display='none';VC.style.display='block';$('#v-go').disabled=true;$('#v-pa').disabled=false;$('#v-st').disabled=false;V.play();
+(async function L(){if(!vRun)return;if(V.readyState>=2){try{const r=await m.detect(V);draw(VC,V,r.map(p=>({box:p.bbox,label:p.class,score:p.score})));fr++;const c={};r.forEach(p=>c[p.class]=(c[p.class]||0)+1);for(const k in c)peak[k]=Math.max(peak[k]||0,c[k]);
+$('#v-fr').textContent=fr;$('#v-fps').textContent=(fr/((performance.now()-t0)/1000)).toFixed(1);$('#v-now').textContent=r.length;$('#v-cls').textContent=Object.keys(peak).length;bars(peak)}catch(x){vRun=false;err('v','Frame processing failed: '+x.message);return}}
+if(V.ended){vPause();return}requestAnimationFrame(L)})()}
+function bars(p){const mx=Math.max(1,...Object.values(p));$('#v-bars').innerHTML=Object.entries(p).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="bar">${k} <b style="float:right">${v}</b><i style="width:${v/mx*100}%"></i></div>`).join('')||'No data yet'}
+function vPause(){vRun=false;V.pause();$('#v-go').disabled=false;$('#v-pa').disabled=true;$('#v-go').textContent='▶ Resume'}
+function vStop(){vRun=false;if(vStream)vStream.getTracks().forEach(t=>t.stop());vStream=null;V.pause();V.removeAttribute('src');V.srcObject=null;V.style.display='none';VC.style.display='none';$('#v-ph').style.display='';fr=0;peak={};
+['v-fr','v-fps','v-now','v-cls'].forEach(i=>$('#'+i).textContent=0);$('#v-bars').textContent='No data yet';$('#v-go').textContent='▶ Start';['v-go','v-pa','v-st'].forEach(i=>$('#'+i).disabled=true)}
+/* Demo mode (clearly labelled, illustrative only) */
+function demo(k){const s=scene();
+if(k=='d'){err('d','');const cv=document.createElement('canvas');put('d',cv);draw(cv,s,[{box:[80,200,200,105],label:'car (demo)',score:.9},{box:[440,195,80,110],label:'sign (demo)',score:.8}]);$('#d-n').textContent=2;$('#d-list').innerHTML=demoTag+'<div class="li"><span>car</span><b>90%</b></div><div class="li"><span>sign</span><b>80%</b></div>'}
+if(k=='c'){err('c','');const i=new Image();i.src=s.toDataURL();put('c',i);$('#c-list').innerHTML=demoTag+bar('sports car',62)+bar('convertible',21)+bar('minivan',8)}
+if(k=='f'){err('f','');stopFaceCam();const cv=document.createElement('canvas');put('f',cv);draw(cv,s,[{box:[440,105,90,90],label:'Face (demo)',score:.95}]);$('#f-n').textContent=1;$('#f-list').innerHTML=demoTag+'<div class="li"><span>Face 1</span><span class="mu">SIMULATED: Aria Nova 88%</span></div>'}
+if(k=='v'){vStop();err('v','');const cv=VC;$('#v-ph').style.display='none';cv.style.display='block';draw(cv,s,[{box:[80,200,200,105],label:'car (demo)',score:.9}]);peak={car:3,person:2,bicycle:1};bars(peak);$('#v-fr').textContent='120';$('#v-fps').textContent='24.0';$('#v-now').textContent=3;$('#v-cls').textContent=3;$('#v-bars').insertAdjacentHTML('afterbegin',demoTag)}}
+route();
+</script></body></html>
